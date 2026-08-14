@@ -467,19 +467,19 @@ export async function getNextBuilderEager(
             return;
           }
           if (decision.kind === 'full') {
-            logDevHmr('workflow dev hmr: full rediscovery');
             await fullRebuild();
             await refreshKnownFiles();
+            logDevHmr('workflow dev hmr: full rediscovery');
             return;
           }
 
-          logDevHmr(
-            `workflow dev hmr: hot rebuild${decision.refreshStepRegistrations ? ' with step registration refresh' : ''}`
-          );
           await hotRebuild(decision.refreshStepRegistrations);
           for (const [file, snapshot] of decision.snapshots) {
             sourceSnapshots.set(file, snapshot);
           }
+          logDevHmr(
+            `workflow dev hmr: hot rebuild${decision.refreshStepRegistrations ? ' with step registration refresh' : ''}`
+          );
         };
 
         let pendingFileChanges: FileChanges = {
