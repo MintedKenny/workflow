@@ -1391,6 +1391,7 @@ ${apiFileContent}`
           {
             description: 'workflow file removed from API import',
             expectedLogCounts: {
+              skip: { min: 0, max: 1 },
               full: { min: 1, max: 2 },
             },
             write: async () => {
